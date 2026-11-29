@@ -1,0 +1,211 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --bg: #080d18;
+  --blue: #4f8cff;
+  --cyan: #45d9ff;
+  --text: #f2f6ff;
+  --muted: #8592ab;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  font-family: 'Inter', sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(circle at 20% 20%, #13264b 0%, transparent 35%),
+    radial-gradient(circle at 85% 80%, #102b39 0%, transparent 35%),
+    var(--bg);
+  overflow: hidden;
+}
+
+/* Background atmosphere */
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  filter: blur(100px);
+  opacity: 0.16;
+  pointer-events: none;
+  animation: float 8s ease-in-out infinite alternate;
+}
+
+body::before {
+  background: #3478ff;
+  top: -100px;
+  left: -100px;
+}
+
+body::after {
+  background: #00d5ff;
+  bottom: -100px;
+  right: -100px;
+  animation-delay: -4s;
+}
+
+@keyframes float {
+  from {
+    transform: translate(0, 0);
+  }
+  to {
+    transform: translate(80px, 50px);
+  }
+}
+
+/* Main card */
+body > div {
+  width: 100%;
+  max-width: 420px;
+  padding: 38px 28px;
+  text-align: center;
+  position: relative;
+  background: rgba(16, 24, 41, 0.78);
+  border: 1px solid rgba(125, 165, 255, 0.16);
+  border-radius: 28px;
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  box-shadow:
+    0 25px 80px rgba(0, 0, 0, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  animation: cardEnter 0.8s cubic-bezier(.2, .8, .2, 1) both;
+}
+
+@keyframes cardEnter {
+  from {
+    opacity: 0;
+    transform: translateY(30px) scale(.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Counter */
+#count {
+  font-size: clamp(5rem, 20vw, 8rem);
+  font-weight: 800;
+  letter-spacing: -8px;
+  line-height: 1;
+  margin: 20px 0 35px;
+  color: transparent;
+  background: linear-gradient(135deg, #ffffff 15%, #86b5ff 50%, #46e4ff 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  filter: drop-shadow(0 0 22px rgba(68, 139, 255, 0.18));
+  transition: transform 0.2s ease, filter 0.3s ease;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+#count:hover {
+  transform: scale(1.04);
+  filter: drop-shadow(0 0 32px rgba(68, 139, 255, 0.35));
+}
+
+/* Buttons */
+button {
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  outline: none;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  padding: 14px 22px;
+  border-radius: 14px;
+  margin: 5px;
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.045);
+  transition:
+    transform 0.2s ease,
+    background 0.25s ease,
+    box-shadow 0.25s ease,
+    border-color 0.25s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Go button */
+#incr {
+  background: linear-gradient(135deg, #4c83ff, #3264e8);
+  border-color: transparent;
+  box-shadow: 0 8px 25px rgba(55, 110, 255, 0.25);
+  min-width: 100px;
+}
+
+#incr:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 30px rgba(55, 110, 255, 0.4);
+  filter: brightness(1.12);
+}
+
+/* Stop button */
+#dcr:hover {
+  background: rgba(255, 90, 110, 0.12);
+  border-color: rgba(255, 90, 110, 0.3);
+  color: #ff8296;
+  transform: translateY(-3px);
+}
+
+/* Reset button */
+#reset:hover {
+  background: rgba(69, 217, 255, 0.1);
+  border-color: rgba(69, 217, 255, 0.25);
+  color: var(--cyan);
+  transform: translateY(-3px);
+}
+
+/* Click animation */
+button:active {
+  transform: scale(0.94) !important;
+}
+
+/* Focus accessibility */
+button:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 4px;
+}
+
+/* Mobile */
+@media (max-width: 400px) {
+  body > div {
+    padding: 30px 18px;
+    border-radius: 22px;
+  }
+
+  #count {
+    letter-spacing: -5px;
+    margin: 25px 0;
+  }
+
+  button {
+    padding: 12px 17px;
+    margin: 4px;
+  }
+}
+
+/* Reduce animations for users who prefer less motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
